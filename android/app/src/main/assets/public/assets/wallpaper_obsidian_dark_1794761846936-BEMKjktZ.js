@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";var t=e({default:()=>n}),n=new URL(`wallpaper_obsidian_dark_1794761846936-DbD-eStG.jpg`,import.meta.url).href;export{t as n,n as t};

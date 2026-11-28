@@ -1,0 +1,1 @@
+var e=`/assets/lia_prunelle_avatar_1794761846716-DbgslyiW.jpg`;export{e as default};

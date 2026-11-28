@@ -1,0 +1,93 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny rule
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && (
+        request.auth.token.email_verified == true ||
+        (request.auth.token.firebase.sign_in_provider == 'phone' && request.auth.token.phone_number != null)
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isValidMediaType() {
+      return request.resource.contentType.matches('image/.*') ||
+        request.resource.contentType.matches('video/.*') ||
+        request.resource.contentType.matches('audio/.*') ||
+        request.resource.contentType == 'application/pdf' ||
+        request.resource.contentType == 'application/octet-stream';
+    }
+
+    // User avatars, animated avatars, covers & custom stickers
+    match /users/{uid}/{allPaths=**} {
+      allow read: if isVerifiedUser();
+      allow write: if isOwner(uid) &&
+        request.resource.size <= 15 * 1024 * 1024 &&
+        isValidMediaType();
+      allow delete: if isOwner(uid);
+    }
+
+    // Encrypted Personal Vault attachments
+    match /vault/{uid}/{allPaths=**} {
+      allow read: if isOwner(uid);
+      allow write: if isOwner(uid) &&
+        request.resource.size <= 50 * 1024 * 1024 &&
+        isValidMediaType();
+      allow delete: if isOwner(uid);
+    }
+
+    // Conversation media (images, videos, voice notes, documents)
+    match /conversations/{convId}/{allPaths=**} {
+      allow read: if isVerifiedUser() &&
+        firestore.exists(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)) &&
+        request.auth.uid in firestore.get(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)).data.participantIds;
+      allow write: if isVerifiedUser() &&
+        firestore.exists(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)) &&
+        request.auth.uid in firestore.get(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)).data.participantIds &&
+        request.resource.size <= 50 * 1024 * 1024 &&
+        isValidMediaType();
+      allow delete: if isVerifiedUser() &&
+        firestore.exists(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)) &&
+        request.auth.uid in firestore.get(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/conversations/$(convId)).data.participantIds;
+    }
+
+    // Status stories media
+    match /statuses/{uid}/{allPaths=**} {
+      allow read: if isVerifiedUser();
+      allow write: if isOwner(uid) &&
+        request.resource.size <= 35 * 1024 * 1024 &&
+        isValidMediaType();
+      allow delete: if isOwner(uid);
+    }
+
+    // Channel posts media
+    match /channels/{channelId}/{allPaths=**} {
+      allow read: if isVerifiedUser();
+      allow write: if isVerifiedUser() &&
+        firestore.exists(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/channels/$(channelId)) &&
+        firestore.get(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/channels/$(channelId)).data.ownerId == request.auth.uid &&
+        request.resource.size <= 50 * 1024 * 1024 &&
+        isValidMediaType();
+      allow delete: if isVerifiedUser() &&
+        firestore.exists(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/channels/$(channelId)) &&
+        firestore.get(/databases/ai-studio-5d4b896f-5391-4d0f-b120-dba0257b82ab/documents/channels/$(channelId)).data.ownerId == request.auth.uid;
+    }
+
+    // LIA voice / media workspace artifacts
+    match /liaAudio/{uid}/{allPaths=**} {
+      allow read, write, delete: if isOwner(uid) &&
+        (request.resource == null || request.resource.size <= 25 * 1024 * 1024);
+    }
+  }
+}

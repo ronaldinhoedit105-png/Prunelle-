@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-XKyaHtl9.js";var t=e({default:()=>n}),n=new URL(`wallpaper_mineral_light_1794761847495-B0xCaSwV.jpg`,import.meta.url).href;export{t as n,n as t};

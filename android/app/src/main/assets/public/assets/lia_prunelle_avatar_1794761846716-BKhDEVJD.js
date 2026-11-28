@@ -1,0 +1,1 @@
+var e=new URL(`lia_prunelle_avatar_1794761846716-DbgslyiW.jpg`,import.meta.url).href;export{e as default};

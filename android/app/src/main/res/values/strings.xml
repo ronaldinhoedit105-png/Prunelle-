@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PRUNELLE</string>
+    <string name="title_activity_main">PRUNELLE</string>
+    <string name="package_name">com.prunelle.app</string>
+    <string name="custom_url_scheme">com.prunelle.app</string>
+</resources>

@@ -1,0 +1,1645 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Publicly discoverable profile metadata for a PRUNELLE user, isolated from PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name shown in conversations and channels."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9._-]+$",
+          "description": "Lowercase searchable username handle."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Short user biography."
+        },
+        "customStatus": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Custom real-time personal status line."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Profile picture URL (static fallback or image)."
+        },
+        "avatarType": {
+          "type": "string",
+          "enum": ["image", "video", "gif", "ai"],
+          "description": "Type of avatar media (static image, video loop, animated GIF, or AI animated avatar)."
+        },
+        "animatedAvatarUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Animated avatar video, GIF, or AI SVG data URL / Storage URL."
+        },
+        "coverUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Custom animated profile cover media URL."
+        },
+        "coverPreset": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Preset animated profile cover identifier."
+        },
+        "profileColor": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Custom accent hex color for profile ring and badge."
+        },
+        "profileEffect": {
+          "type": "string",
+          "enum": ["none", "aurora-halo", "chrome-shimmer", "starlight", "plum-glow"],
+          "description": "Subtle animated visual effect around the user profile."
+        },
+        "animatedProfileVisibility": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "nobody"],
+          "description": "Privacy level controlling who can view animated profile media."
+        },
+        "animationsEnabled": {
+          "type": "boolean",
+          "description": "Whether profile animations are enabled for this profile."
+        },
+        "birthMonthDay": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "MM-DD birthday string when birthday visibility is enabled."
+        },
+        "showBirthday": {
+          "type": "boolean",
+          "description": "Whether contacts can celebrate the user's birthday."
+        },
+        "isDiscoverable": {
+          "type": "boolean",
+          "description": "Whether the user appears in public handle searches."
+        },
+        "isInvisible": {
+          "type": "boolean",
+          "description": "Ghost / invisible mode hiding online presence and discovery."
+        },
+        "photoVisibility": {
+          "type": "string",
+          "enum": ["everyone", "contacts", "nobody"],
+          "description": "Granular profile photo privacy control."
+        },
+        "contactPolicy": {
+          "type": "string",
+          "enum": ["everyone", "approval", "nobody"],
+          "description": "Controls who can start new chats or request contact."
+        },
+        "screenshotNotify": {
+          "type": "boolean",
+          "description": "Alert when screen-capture events are detected in browser."
+        },
+        "hideNotifPreview": {
+          "type": "boolean",
+          "description": "Hide message contents in push/in-app notification previews."
+        },
+        "defaultDisappearingSeconds": {
+          "type": "number",
+          "description": "Default ephemeral timer in seconds (0 = off)."
+        },
+        "showLastSeen": {
+          "type": "boolean",
+          "description": "Whether last seen timestamp is visible."
+        },
+        "readReceipts": {
+          "type": "boolean",
+          "description": "Whether read receipts are enabled."
+        },
+        "online": {
+          "type": "boolean",
+          "description": "Current online presence state."
+        },
+        "lastSeen": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last activity."
+        },
+        "themePreference": {
+          "type": "string",
+          "enum": ["light", "dark", "system"],
+          "description": "Preferred UI color theme."
+        },
+        "fontPreference": {
+          "type": "string",
+          "enum": ["sans", "editorial", "modern", "rounded"],
+          "description": "Preferred interface typography style."
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["plum", "emerald", "sapphire", "amber", "rose"],
+          "description": "Preferred color accent palette."
+        },
+        "wallpaperPreference": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Default chat wallpaper key."
+        },
+        "appBackgroundWallpaper": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Animated wallpaper key applied to the overall app background."
+        },
+        "verifiedBadge": {
+          "type": "boolean",
+          "description": "Admin-approved verification badge."
+        },
+        "verifiedRole": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Admin-approved verified role title."
+        },
+        "e2eePublicKey": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "ECDH P-256 public key JWK for end-to-end encrypted direct chats."
+        },
+        "lastBirthdayGreetedDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "YYYY-MM-DD date of the last automatic LIA birthday greeting."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Profile creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Profile last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "handle", "isDiscoverable", "showBirthday", "showLastSeen", "readReceipts", "online", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly private PII for a PRUNELLE user (email, phone, full birth date).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "phoneNumber": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "phoneHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "birthDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "authMethod": {
+          "type": "string",
+          "enum": ["phone", "email", "google"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "birthDate", "authMethod", "updatedAt"]
+    },
+    "ChatFavoritePrefs": {
+      "title": "ChatFavoritePrefs",
+      "description": "User favorite conversations and frequent-contact interaction counters synchronized via Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "favoriteIds": {
+          "type": "array",
+          "description": "Manually starred conversation IDs."
+        },
+        "dismissedAutoIds": {
+          "type": "array",
+          "description": "Conversation IDs dismissed from automatic frequent-contact favorites."
+        },
+        "interactionCounts": {
+          "type": "object",
+          "description": "Map of conversation IDs to interaction score counters."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "favoriteIds", "dismissedAutoIds", "interactionCounts", "updatedAt"]
+    },
+    "UserSticker": {
+      "title": "UserSticker",
+      "description": "Custom sticker created by a user from a photo.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "imageUrl", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct or group conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group", "saved"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Bounded list of participant UIDs (max 25)."
+        },
+        "participantNames": {
+          "type": "object",
+          "description": "Map of UID to display name."
+        },
+        "adminIds": {
+          "type": "array",
+          "description": "Group admin UIDs."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "wallpaper": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "accentColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "disappearingSeconds": {
+          "type": "number"
+        },
+        "e2eeEnabled": {
+          "type": "boolean"
+        },
+        "archivedBy": {
+          "type": "array"
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lastMessageType": {
+          "type": "string",
+          "enum": ["text", "voice", "image", "video", "document", "sticker", "animated_emoji", "birthday", "poll", "event", "album", "system"]
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "type", "participantIds", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Synchronized participant UIDs from parent conversation."
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "senderPhotoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "voice", "image", "video", "document", "sticker", "animated_emoji", "birthday", "poll", "event", "album", "system"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "encrypted": {
+          "type": "boolean"
+        },
+        "iv": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "ephemeralExpiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "transcript": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "pollId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "eventId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "albumId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "mediaName": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "mediaMimeType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "mediaSize": {
+          "type": "number"
+        },
+        "voiceDuration": {
+          "type": "number"
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToText": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "replyToSenderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Map of UID to emoji reaction."
+        },
+        "deliveredTo": {
+          "type": "array"
+        },
+        "readBy": {
+          "type": "array"
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "conversationId", "participantIds", "senderId", "senderName", "type", "text", "reactions", "deliveredTo", "readBy", "edited", "deleted", "createdAt", "updatedAt"]
+    },
+    "StatusItem": {
+      "title": "StatusItem",
+      "description": "Temporary 24-hour status update with photo, video, or text.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video", "text"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "backgroundColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "musicTrack": {
+          "type": "object",
+          "description": "Attached background music track metadata and preview URL."
+        },
+        "animatedSticker": {
+          "type": "object",
+          "description": "Attached animated sticker token, label, and placement."
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["public", "selected"]
+        },
+        "allowedViewerIds": {
+          "type": "array"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "viewerIds": {
+          "type": "array"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorId", "authorName", "mediaType", "caption", "audience", "reactions", "viewerIds", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Broadcast channel created by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "subscriberCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "description", "ownerId", "ownerName", "isPublic", "subscriberCount", "createdAt", "updatedAt"]
+    },
+    "ChannelSubscriber": {
+      "title": "ChannelSubscriber",
+      "description": "Channel subscription record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelOwnerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "subscriberName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "subscriberPhotoURL": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "channelId", "joinedAt"]
+    },
+    "ChannelPost": {
+      "title": "ChannelPost",
+      "description": "Post published inside a channel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["none", "image", "video"]
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "scheduledFor": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "channelId", "authorId", "authorName", "isPublic", "text", "mediaType", "reactions", "createdAt", "updatedAt"]
+    },
+    "ChannelStatus": {
+      "title": "ChannelStatus",
+      "description": "Ephemeral 24-hour status published by a channel owner with view count and engagement analytics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "channelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video", "text"]
+        },
+        "mediaUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "backgroundColor": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "viewerIds": {
+          "type": "array"
+        },
+        "viewCount": {
+          "type": "number"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "channelId", "channelName", "authorId", "authorName", "isPublic", "mediaType", "caption", "viewerIds", "viewCount", "reactions", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "AnimatedEmoji": {
+      "title": "AnimatedEmoji",
+      "description": "Custom animated emoji created by a user using a sprite sheet or Lottie JSON animation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "format": {
+          "type": "string",
+          "enum": ["lottie", "sprite"]
+        },
+        "payload": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 350000
+        },
+        "cols": {
+          "type": "number"
+        },
+        "rows": {
+          "type": "number"
+        },
+        "fps": {
+          "type": "number"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "format", "payload", "isPublic", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio/video call signaling session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "callerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "callerPhotoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "calleeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "calleeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "calleePhotoURL": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "participantIds": {
+          "type": "array"
+        },
+        "callType": {
+          "type": "string",
+          "enum": ["audio", "video"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "accepted", "declined", "ended", "missed"]
+        },
+        "offer": {
+          "type": "object"
+        },
+        "answer": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "conversationId", "callerId", "callerName", "calleeId", "calleeName", "participantIds", "callType", "status", "createdAt", "updatedAt"]
+    },
+    "IceCandidate": {
+      "title": "IceCandidate",
+      "description": "WebRTC ICE candidate for call signaling.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantIds": {
+          "type": "array",
+          "description": "Caller and callee UIDs for participant-only candidate queries."
+        },
+        "candidate": {
+          "type": "string",
+          "maxLength": 2048
+        },
+        "sdpMid": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sdpMLineIndex": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "participantIds", "candidate", "createdAt"]
+    },
+    "LiaMessage": {
+      "title": "LiaMessage",
+      "description": "Message in the user's private LIA PRUNELLE AI assistant thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "svgArt": {
+          "type": "string",
+          "maxLength": 50000
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["text", "voice"]
+        },
+        "audioUrl": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "audioMimeType": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "voiceName": {
+          "type": "string",
+          "enum": ["Kore", "Zephyr", "Puck", "Charon", "Fenrir"]
+        },
+        "voiceDuration": {
+          "type": "number"
+        },
+        "speechStyle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "board": {
+          "type": "object",
+          "description": "Structured Smart Whiteboard diagram, hotspots, and step-by-step metadata attached to an educational explanation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "role", "text", "createdAt"]
+    },
+    "FcmToken": {
+      "title": "FcmToken",
+      "description": "Firebase Cloud Messaging device token for real push notifications.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "token": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 512
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "token", "updatedAt"]
+    },
+    "StickerPrefs": {
+      "title": "StickerPrefs",
+      "description": "User recent and favorite animated stickers and emojis preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recentIds": { "type": "array" },
+        "favoriteIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "recentIds", "favoriteIds", "updatedAt"]
+    },
+    "PrunelleVisionAnalysis": {
+      "title": "PrunelleVisionAnalysis",
+      "description": "Saved PRUNELLE VISION video or public link analysis report.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["upload", "link"] },
+        "sourceLabel": { "type": "string", "maxLength": 300 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "overallScore": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "reportJson": { "type": "string", "maxLength": 100000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "sourceType", "sourceLabel", "title", "overallScore", "summary", "reportJson", "createdAt"]
+    },
+    "LiaMemoryItem": {
+      "title": "LiaMemoryItem",
+      "description": "Legacy remembered user preference or topic stored for LIA PRUNELLE companion continuity.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 40 },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "fact", "createdAt"]
+    },
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "Persistent user memory storing preferences, key highlights, habits, goals, and context for LIA PRUNELLE.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fact": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "memoryType": { "type": "string", "enum": ["preference", "fact", "habit", "goal", "relationship"] },
+        "importance": { "type": "number" },
+        "tags": { "type": "array" },
+        "source": { "type": "string", "enum": ["text", "voice", "manual", "migrated"] },
+        "lastRecalledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "fact", "createdAt"]
+    },
+    "LiaCompanionPrefs": {
+      "title": "LiaCompanionPrefs",
+      "description": "User consent, avatar personality (Fille/Garçon), voice, and performance preferences for LIA PRUNELLE.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memoryConsent": { "type": "boolean" },
+        "consentAsked": { "type": "boolean" },
+        "preferredNickname": { "type": "string", "maxLength": 40 },
+        "toneStyle": { "type": "string", "enum": ["auto", "pote", "taquin", "pose"] },
+        "allowPlayfulTeasing": { "type": "boolean" },
+        "banterLevel": { "type": "string", "enum": ["doux", "taquin", "sans_filtre"] },
+        "honestAdvice": { "type": "boolean" },
+        "avatarGender": { "type": "string", "enum": ["female", "male"] },
+        "personaChosen": { "type": "boolean" },
+        "voiceName": { "type": "string", "enum": ["Kore", "Zephyr", "Puck", "Charon", "Fenrir"] },
+        "lowRamMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memoryConsent", "consentAsked", "preferredNickname", "toneStyle", "allowPlayfulTeasing", "honestAdvice", "updatedAt"]
+    },
+    "LiaVideoItem": {
+      "title": "LiaVideoItem",
+      "description": "Multi-scene storyboard video creation generated by LIA PRUNELLE.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "9:16"] },
+        "durationSec": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "storyboardJson": { "type": "string", "maxLength": 180000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "prompt", "aspectRatio", "durationSec", "title", "storyboardJson", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Real-time deduplicated user notification item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "senderPhotoURL": { "type": "string", "maxLength": 2048 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "message", "voice", "incoming_call", "missed_call",
+            "channel_subscriber", "status_reaction", "status_reply",
+            "channel_post", "channel_status", "birthday", "contact_request", "security_alert", "account_activity"
+          ]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "targetSection": { "type": "string", "enum": ["chats", "contacts", "statuses", "channels", "calls", "lia", "profile", "settings", "vision", "vault", "updates"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "recipientId", "senderId", "senderName", "type", "title", "body", "read", "createdAt"]
+    },
+    "SavedContact": {
+      "title": "SavedContact",
+      "description": "Private contact saved by a user, optionally discovered via phone number.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "photoURL": { "type": "string", "maxLength": 350000 },
+        "phoneMasked": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User blocked by the owning user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "photoURL": { "type": "string", "maxLength": 350000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "displayName", "handle", "createdAt"]
+    },
+    "PhoneDirectoryEntry": {
+      "title": "PhoneDirectoryEntry",
+      "description": "Non-enumerable HMAC-SHA256 phone number index mapping to a user UID.",
+      "type": "object",
+      "properties": {
+        "hash": { "type": "string", "minLength": 32, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hash", "uid", "updatedAt"]
+    },
+    "ConnectedDevice": {
+      "title": "ConnectedDevice",
+      "description": "Tracked user browser/device session with remote revocation support.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "deviceName": { "type": "string", "maxLength": 120 },
+        "platform": { "type": "string", "maxLength": 80 },
+        "userAgent": { "type": "string", "maxLength": 300 },
+        "revoked": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "deviceName", "platform", "revoked", "lastActiveAt", "createdAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Categorized personal space / locked vault item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["photo", "document", "voice", "note", "private"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "text": { "type": "string", "maxLength": 8000 },
+        "mediaUrl": { "type": "string", "maxLength": 350000 },
+        "mediaMimeType": { "type": "string", "maxLength": 120 },
+        "mediaName": { "type": "string", "maxLength": 180 },
+        "locked": { "type": "boolean" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "title", "locked", "createdAt", "updatedAt"]
+    },
+    "ScheduledMessageItem": {
+      "title": "ScheduledMessageItem",
+      "description": "Scheduled outgoing message queued for a future timestamp.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "conversationTitle": { "type": "string", "maxLength": 120 },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 6000 },
+        "encrypted": { "type": "boolean" },
+        "iv": { "type": "string", "maxLength": 128 },
+        "scheduledFor": { "type": "string", "format": "date-time" },
+        "scheduledAtIso": { "type": "string", "maxLength": 48 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "deliveredMessageId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "sent", "cancelled"] },
+        "sentAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "conversationId", "participantIds", "text", "scheduledFor", "status", "createdAt", "updatedAt"]
+    },
+    "ChatPoll": {
+      "title": "ChatPoll",
+      "description": "Real-time poll inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "question": { "type": "string", "maxLength": 240 },
+        "options": { "type": "array" },
+        "votes": { "type": "object" },
+        "closed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "participantIds", "creatorId", "creatorName", "question", "options", "votes", "closed", "createdAt", "updatedAt"]
+    },
+    "ChatEvent": {
+      "title": "ChatEvent",
+      "description": "Collaborative group calendar event with RSVP tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 600 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 140 },
+        "rsvp": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "participantIds", "creatorId", "creatorName", "title", "eventDate", "rsvp", "createdAt", "updatedAt"]
+    },
+    "ChatAlbum": {
+      "title": "ChatAlbum",
+      "description": "Collaborative photo album inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "title": { "type": "string", "maxLength": 100 },
+        "photos": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "participantIds", "creatorId", "creatorName", "title", "photos", "createdAt", "updatedAt"]
+    },
+    "ChannelJoinRequest": {
+      "title": "ChannelJoinRequest",
+      "description": "Join request for a private channel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelOwnerId": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterPhotoURL": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "channelId", "channelOwnerId", "requesterId", "requesterName", "status", "createdAt", "updatedAt"]
+    },
+    "ChannelPoll": {
+      "title": "ChannelPoll",
+      "description": "Poll published inside a channel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "isPublic": { "type": "boolean" },
+        "question": { "type": "string", "maxLength": 240 },
+        "options": { "type": "array" },
+        "votes": { "type": "object" },
+        "closed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "channelId", "authorId", "isPublic", "question", "options", "votes", "closed", "createdAt", "updatedAt"]
+    },
+    "ChannelReport": {
+      "title": "ChannelReport",
+      "description": "Anti-impersonation or abuse report on a channel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "reporterId": { "type": "string" },
+        "reason": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["open", "reviewed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "channelId", "channelName", "reporterId", "reason", "status", "createdAt"]
+    },
+    "ContactRequest": {
+      "title": "ContactRequest",
+      "description": "Controlled contact request when target user requires approval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhotoURL": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "message": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "approved", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "senderId", "senderName", "recipientId", "recipientName", "status", "createdAt", "updatedAt"]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Profile verification / certification request reviewed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "roleTitle": { "type": "string", "maxLength": 60 },
+        "reason": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "displayName", "handle", "roleTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "GroupCallSession": {
+      "title": "GroupCallSession",
+      "description": "Multi-participant WebRTC audio/video group call room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "title": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "activeUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["active", "ended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "title", "hostId", "hostName", "participantIds", "activeUids", "callType", "status", "createdAt", "updatedAt"]
+    },
+    "GroupCallSignal": {
+      "title": "GroupCallSignal",
+      "description": "Peer-to-peer WebRTC SDP/ICE signal inside a group call.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "callId": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "signalType": { "type": "string", "enum": ["offer", "answer", "candidate"] },
+        "payload": { "type": "string", "maxLength": 16000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "callId", "participantIds", "fromUid", "toUid", "signalType", "payload", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public discoverable profile for a PRUNELLE user."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document strictly readable/writable by the owning user."
+    },
+    "/users/{userId}/stickers/{stickerId}": {
+      "schema": { "$ref": "#/entities/UserSticker" },
+      "description": "Custom user stickers created from photos or videos."
+    },
+    "/users/{userId}/stickerPrefs/{prefId}": {
+      "schema": { "$ref": "#/entities/StickerPrefs" },
+      "description": "User recent and favorite animated sticker preferences."
+    },
+    "/users/{userId}/chatPrefs/{prefId}": {
+      "schema": { "$ref": "#/entities/ChatFavoritePrefs" },
+      "description": "User favorite conversations and frequent interaction preferences."
+    },
+    "/users/{userId}/liaMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/LiaMessage" },
+      "description": "Private LIA PRUNELLE AI conversation history."
+    },
+    "/users/{userId}/liaMemory/{memoryId}": {
+      "schema": { "$ref": "#/entities/LiaMemoryItem" },
+      "description": "Legacy private LIA PRUNELLE companion memory items."
+    },
+    "/userMemories/{memoryId}": {
+      "schema": { "$ref": "#/entities/UserMemory" },
+      "description": "Top-level LIA PRUNELLE user memory collection storing preferences, key highlights, habits, and personal context."
+    },
+    "/users/{userId}/liaPrefs/{prefId}": {
+      "schema": { "$ref": "#/entities/LiaCompanionPrefs" },
+      "description": "Private LIA PRUNELLE memory consent and companion personality preferences."
+    },
+    "/users/{userId}/liaVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/LiaVideoItem" },
+      "description": "Private LIA PRUNELLE storyboard video creations."
+    },
+    "/users/{userId}/visionAnalyses/{analysisId}": {
+      "schema": { "$ref": "#/entities/PrunelleVisionAnalysis" },
+      "description": "Private PRUNELLE VISION video analysis history."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Real-time deduplicated notifications for the owning user."
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/ConnectedDevice" },
+      "description": "Connected user devices & active sessions."
+    },
+    "/users/{userId}/vaultItems/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Personal vault / file space items."
+    },
+    "/users/{userId}/scheduledMessages/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduledMessageItem" },
+      "description": "User scheduled messages queue."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Real-time direct, group, or saved-notes conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a conversation."
+    },
+    "/conversations/{conversationId}/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/ChatPoll" },
+      "description": "Polls inside a conversation."
+    },
+    "/conversations/{conversationId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/ChatEvent" },
+      "description": "Calendar events & RSVP inside a conversation."
+    },
+    "/conversations/{conversationId}/albums/{albumId}": {
+      "schema": { "$ref": "#/entities/ChatAlbum" },
+      "description": "Collaborative photo albums inside a conversation."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/StatusItem" },
+      "description": "24-hour temporary statuses."
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Broadcast channels."
+    },
+    "/channels/{channelId}/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/ChannelSubscriber" },
+      "description": "Channel subscriptions."
+    },
+    "/channels/{channelId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/ChannelPost" },
+      "description": "Channel broadcast posts."
+    },
+    "/channels/{channelId}/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/ChannelStatus" },
+      "description": "Ephemeral 24-hour statuses published by channel owners with view & engagement stats."
+    },
+    "/channels/{channelId}/joinRequests/{reqId}": {
+      "schema": { "$ref": "#/entities/ChannelJoinRequest" },
+      "description": "Private channel join requests."
+    },
+    "/channels/{channelId}/polls/{pollId}": {
+      "schema": { "$ref": "#/entities/ChannelPoll" },
+      "description": "Polls published inside a channel."
+    },
+    "/channelReports/{reportId}": {
+      "schema": { "$ref": "#/entities/ChannelReport" },
+      "description": "Channel impersonation / abuse reports."
+    },
+    "/contactRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ContactRequest" },
+      "description": "Controlled contact initiation requests."
+    },
+    "/verificationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Account verification badge requests."
+    },
+    "/animatedEmojis/{emojiId}": {
+      "schema": { "$ref": "#/entities/AnimatedEmoji" },
+      "description": "Custom Lottie and sprite-sheet animated emojis shareable across reactions and chat feeds."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC call signaling sessions."
+    },
+    "/calls/{callId}/callerCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "ICE candidates from the caller."
+    },
+    "/calls/{callId}/calleeCandidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidate" },
+      "description": "ICE candidates from the callee."
+    },
+    "/groupCalls/{callId}": {
+      "schema": { "$ref": "#/entities/GroupCallSession" },
+      "description": "Multi-participant group WebRTC calls."
+    },
+    "/groupCalls/{callId}/signals/{sigId}": {
+      "schema": { "$ref": "#/entities/GroupCallSignal" },
+      "description": "Peer signaling messages for group calls."
+    },
+    "/users/{userId}/contacts/{contactUid}": {
+      "schema": { "$ref": "#/entities/SavedContact" },
+      "description": "Private saved contacts for the owning user."
+    },
+    "/users/{userId}/blocked/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Private blocked users list for the owning user."
+    },
+    "/phoneDirectory/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneDirectoryEntry" },
+      "description": "HMAC-SHA256 phone lookup entries (get only, no listing)."
+    },
+    "/fcmTokens/{userId}": {
+      "schema": { "$ref": "#/entities/FcmToken" },
+      "description": "User FCM push tokens."
+    }
+  }
+}
